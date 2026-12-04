@@ -1,0 +1,93 @@
+.abertura h1 {
+    max-width: 15ch;
+    font-size: clamp(38px, 6vw, 74px);
+}
+
+.sumario {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 40px;
+}
+
+.sumario a {
+    display: block;
+    padding: 18px 20px;
+    border-radius: 14px;
+    background: var(--escuro-medio);
+    color: #F7F5EF;
+    text-decoration: none;
+    transition: transform 0.2s, background 0.2s;
+}
+
+.sumario a:hover {
+    background: #2A5A51;
+    transform: translateY(-3px);
+}
+
+.sumario b {
+    display: block;
+    color: var(--menta);
+    font-size: 34px;
+}
+
+.sumario span {
+    font-weight: 600;
+}
+
+.integrantes {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px 24px;
+    margin: 28px 0 0;
+    padding: 0;
+    color: #DDEBE4;
+    font-size: 15px;
+    list-style: none;
+}
+
+.integrantes span {
+    display: block;
+    color: var(--menta);
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+}
+
+.lista-fontes {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 40px;
+    margin-top: 28px;
+}
+
+.lista-fontes h3 {
+    margin-bottom: 8px;
+    color: var(--menta);
+}
+
+.lista-fontes p {
+    margin-bottom: 6px;
+    color: #DDEBE4;
+    font-size: 15px;
+}
+
+.lista-fontes a {
+    color: #F7F5EF;
+}
+
+@media (max-width: 800px) {
+    .sumario {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 700px) {
+    .integrantes,
+    .lista-fontes {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+.fonte-clara {
+    color: var(--menta);
+}

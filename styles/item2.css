@@ -1,0 +1,95 @@
+.seletor-dimensoes {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 26px;
+}
+
+.botao-dimensao {
+    min-height: 84px;
+    padding: 12px 14px;
+    border: 1px solid var(--linha);
+    border-radius: 12px;
+    background: var(--cartao);
+    color: var(--texto);
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.25;
+    text-align: left;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.botao-dimensao small {
+    display: block;
+    margin-bottom: 4px;
+    color: var(--verde);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.botao-dimensao[aria-pressed="true"] {
+    background: var(--escuro);
+    color: #F7F5EF;
+    transform: translateY(-3px);
+}
+
+.botao-dimensao[aria-pressed="true"] small {
+    color: var(--menta);
+}
+
+.painel-dimensao {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: 28px;
+    margin-top: 18px;
+    padding: 26px;
+}
+
+.painel-dimensao.entrando {
+    animation: surgir 0.4s ease;
+}
+
+.painel-dimensao h3 {
+    font-size: 28px;
+}
+
+.conceito {
+    margin-top: 10px;
+    font-size: 17px;
+}
+
+.grade-indicadores {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-content: start;
+    gap: 12px;
+}
+
+@keyframes surgir {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@media (max-width: 900px) {
+    .seletor-dimensoes {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .painel-dimensao {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 520px) {
+    .seletor-dimensoes {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}

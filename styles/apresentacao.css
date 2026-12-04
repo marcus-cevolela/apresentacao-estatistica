@@ -1,0 +1,13 @@
+.modo-apresentacao {
+    font-size: 18px;
+}
+
+.modo-apresentacao .tela {
+    display: flex;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.modo-apresentacao .tela > .container {
+    width: 100%;
+}

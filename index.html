@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rio em Dados | A4 Estatística</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
+    <link rel="stylesheet" href="styles/base.css">
+    <link rel="stylesheet" href="styles/cabecalho.css">
+    <link rel="stylesheet" href="styles/abertura.css">
+    <link rel="stylesheet" href="styles/mapa.css">
+    <link rel="stylesheet" href="styles/item1.css">
+    <link rel="stylesheet" href="styles/item2.css">
+    <link rel="stylesheet" href="styles/item3.css">
+    <link rel="stylesheet" href="styles/item4.css">
+    <link rel="stylesheet" href="styles/apresentacao.css">
+
+    <script src="scripts/dados/bairros.js" defer></script>
+    <script src="scripts/dados/geometria.js" defer></script>
+    <script src="scripts/dados/contornos.js" defer></script>
+    <script src="scripts/dados/indicadores.js" defer></script>
+    <script src="scripts/utils.js" defer></script>
+    <script src="scripts/mapa.js" defer></script>
+    <script src="scripts/itens/item1.js" defer></script>
+    <script src="scripts/itens/item2.js" defer></script>
+    <script src="scripts/itens/item3.js" defer></script>
+    <script src="scripts/itens/item4.js" defer></script>
+    <script src="scripts/navegacao.js" defer></script>
+    <script src="scripts/main.js" defer></script>
+</head>
+
+<body>
+    <header class="cabecalho">
+        <nav class="navbar">
+            <a class="marca" href="#inicio">Rio em Dados</a>
+            <div class="menu-itens">
+                <a href="#item-1" data-item="1">1 · Município</a>
+                <a href="#item-2" data-item="2">2 · Resiliência</a>
+                <a href="#item-3" data-item="3">3 · IPS</a>
+                <a href="#item-4" data-item="4">4 · Emissões</a>
+            </div>
+            <button class="chip" id="botaoApresentar" aria-pressed="false">Apresentar</button>
+        </nav>
+    </header>
+
+    <main>
+        <section class="tela tela-escura abertura" id="inicio" data-item="0">
+            <div class="container">
+                <p class="kicker">A4 · Estatística para Computação</p>
+                <h1>Rio de Janeiro em dados abertos</h1>
+                <p class="subtitulo">Quatro análises com dados oficiais da Prefeitura do Rio: o município e suas divisões, os Indicadores de Resiliência, o Índice de Progresso Social e as emissões de gases de efeito estufa.</p>
+                <nav class="sumario" aria-label="Itens do trabalho">
+                    <a href="#item-1"><b>01</b><span>O município e suas divisões</span></a>
+                    <a href="#item-2"><b>02</b><span>Seis dimensões da resiliência</span></a>
+                    <a href="#item-3"><b>03</b><span>Índice de Progresso Social</span></a>
+                    <a href="#item-4"><b>04</b><span>Emissões de GEE, 2012–2021</span></a>
+                </nav>
+                <ul class="integrantes">
+                    <li>Enzo Hugo Silva Bentzen<span>1260102286</span></li>
+                    <li>Luiz Miguel Bernardo Dias da Silva<span>1260109076</span></li>
+                    <li>Marcus Vinícius Pereira Cevolela Correia<span>1260109319</span></li>
+                    <li>Marlon da Silva Ramos<span>1260102957</span></li>
+                    <li>Miguel Ferreira Constantino<span>1260110212</span></li>
+                    <li>Pedro Henrique de Souza Maximino<span>1260106390</span></li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="tela" id="item-1" data-item="1">
+            <div class="container">
+                <p class="kicker">Item 1 · O município</p>
+                <h2>6,2 milhões de cariocas em quatro escalas de território</h2>
+                <p class="subtitulo">Cada bairro pertence a uma só Região Administrativa, cada RA a uma só Região de Planejamento e cada RP a uma só Área de Planejamento. As divisões servem para planejar e gerir, não para endereçar.</p>
+                <div class="numeros">
+                    <div class="numero"><b>6.211.223</b><span>habitantes (Censo 2022)</span></div>
+                    <div class="numero"><b>1.204 km²</b><span>de área, metade não urbanizada</span></div>
+                    <div class="numero"><b>5.175</b><span>hab./km² de densidade média</span></div>
+                    <div class="numero"><b>−1,7%</b><span>de população entre 2010 e 2022</span></div>
+                </div>
+                <div class="escalas">
+                    <div class="escala card"><b>5</b><h3>Áreas de Planejamento</h3><p>Equivalem às “zonas”: Centro, Sul/Tijuca, Norte, Barra/Jacarepaguá e Oeste.</p></div>
+                    <div class="escala card"><b>16</b><h3>Regiões de Planejamento</h3><p>Numeradas pela AP: 3.2 Méier é a 2ª RP da AP 3.</p></div>
+                    <div class="escala card"><b>33</b><h3>Regiões Administrativas</h3><p>Cada uma com administração regional. I a XXXIV (sem a XXXII).</p></div>
+                    <div class="escala card"><b>165</b><h3>Bairros</h3><p>A base atual tem 167: Argentino e Ingleses vieram depois do Censo.</p></div>
+                </div>
+                <p class="fonte">Fonte: DATA.RIO – Rio em Síntese e Limites administrativos (IPP); IBGE, Censos 2010 e 2022.</p>
+            </div>
+        </section>
+
+        <section class="tela" id="mapa" data-item="1">
+            <div class="container">
+                <p class="kicker">Item 1 · Mapa interativo</p>
+                <h2>Clique no mapa para ver os dados de cada AP, RP, RA ou bairro</h2>
+                <div class="grupo-botoes ferramentas-mapa" role="group" aria-label="Colorir o mapa por">
+                    <button class="chip" data-modo="ap" aria-pressed="true">Áreas de Planejamento</button>
+                    <button class="chip" data-modo="rp" aria-pressed="false">Regiões de Planejamento</button>
+                    <button class="chip" data-modo="ra" aria-pressed="false">Regiões Administrativas</button>
+                    <button class="chip" data-modo="densidade" aria-pressed="false">Densidade</button>
+                    <button class="chip" data-modo="variacao" aria-pressed="false">Variação 2010–22</button>
+                    <input id="buscaBairro" list="listaBairros" placeholder="Buscar bairro…" aria-label="Buscar bairro">
+                    <datalist id="listaBairros"></datalist>
+                </div>
+                <div class="grade-mapa">
+                    <div class="moldura-mapa card">
+                        <svg id="mapaBairros" class="mapa" viewBox="0 0 654 352" role="img" aria-label="Mapa dos bairros do Rio de Janeiro"></svg>
+                        <div class="dica" id="dicaMapa"></div>
+                        <div class="legenda" id="legendaMapa"></div>
+                    </div>
+                    <div class="painel-lateral card" id="painelMapa" aria-live="polite"></div>
+                </div>
+                <p class="fonte">Fonte: elaborado pelo grupo com dados do DATA.RIO/IPP (Limites de Bairros) e IBGE (Censo 2022). Limites simplificados para a web.</p>
+            </div>
+        </section>
+
+        <section class="tela" id="aps" data-item="1">
+            <div class="container">
+                <p class="kicker">Item 1 · Comparando as APs</p>
+                <h2>A Zona Norte é a mais cheia; o oeste é o que cresce</h2>
+                <div class="grupo-botoes" role="group" aria-label="Medida">
+                    <button class="chip" data-medida="populacao2022" aria-pressed="true">População 2022</button>
+                    <button class="chip" data-medida="area" aria-pressed="false">Área</button>
+                    <button class="chip" data-medida="densidade" aria-pressed="false">Densidade</button>
+                    <button class="chip" data-medida="variacao" aria-pressed="false">Variação 2010–2022</button>
+                </div>
+                <div class="barras-aps" id="barrasAps"></div>
+                <p class="texto-destaque" id="textoComparacao"></p>
+                <p class="fonte">Fonte: elaborado pelo grupo com dados do IBGE (Censos 2010 e 2022) e DATA.RIO/IPP.</p>
+            </div>
+        </section>
+
+        <section class="tela" id="estatistica" data-item="1">
+            <div class="container">
+                <p class="kicker">Item 1 · Estatística descritiva</p>
+                <h2>Média ou mediana? A população por bairro tem cauda longa</h2>
+                <div class="media-mediana">
+                    <div><b id="valorMedia"></b><span>média de habitantes por bairro</span></div>
+                    <div><b id="valorMediana"></b><span>mediana de habitantes por bairro</span></div>
+                </div>
+                <div class="grafico grafico-histograma card">
+                    <svg id="histograma" role="img" aria-label="Histograma da população dos bairros com média e mediana"></svg>
+                </div>
+                <p class="lista-faixa" id="listaFaixa">Clique numa barra do histograma para ver os bairros daquela faixa.</p>
+                <div class="rolagem"><table class="tabela-estatisticas" id="tabelaEstatisticas"></table></div>
+                <p class="fonte">165 bairros com população no Censo 2022. Desvio padrão amostral; quartis por interpolação linear.</p>
+            </div>
+        </section>
+
+        <section class="tela" id="item-2" data-item="2">
+            <div class="container">
+                <p class="kicker">Item 2 · Indicadores de Resiliência</p>
+                <h2>Seis dimensões da resiliência urbana, sem uma nota única</h2>
+                <p class="subtitulo">Resiliência urbana é a capacidade da cidade de se adaptar e responder a desafios, mudanças e crises. O Painel.Rio usa como referência as normas ISO 37120 e ISO 37123. Cada medida tem unidade, base e ano próprios, por isso nada é somado nem ranqueado entre dimensões.</p>
+                <div class="seletor-dimensoes" id="seletorDimensoes" role="group" aria-label="Escolha uma dimensão"></div>
+                <div class="painel-dimensao card" id="painelDimensao" aria-live="polite"></div>
+                <p class="fonte">Fonte: Painel.Rio / DATA.RIO (painel.rio), com dados de ISP, IBGE, SMS, SMTR, SMAC, Alerta Rio, COR, CGM, INEP, Geo-Rio e IPP. Consulta: dezembro de 2026.</p>
+            </div>
+        </section>
+
+        <section class="tela" id="item-3" data-item="3">
+            <div class="container">
+                <p class="kicker">Item 3 · Índice de Progresso Social</p>
+                <h2>O IPS subiu 4,39 pontos em 2022, depois de quatro anos estável</h2>
+                <p class="subtitulo">O IPS mede resultados sociais e ambientais numa escala de 0 a 100, sem usar renda ou PIB. São 3 dimensões, 12 componentes e, na edição por bairros de 2022, 35 indicadores. Clique numa dimensão para ver o que entra nela.</p>
+                <div class="grade-ips">
+                    <div class="dimensoes-ips" id="dimensoesIps"></div>
+                    <div>
+                        <div class="grafico grafico-ips card">
+                            <svg id="graficoIps" role="img" aria-label="Série do IPS do município: 60,77 em 2016, 60,85 em 2018, 60,79 em 2020 e 65,18 em 2022"></svg>
+                            <div class="dica" id="dicaIps"></div>
+                        </div>
+                        <div class="resumo-ips">
+                            <div class="indicador"><b>+4,41</b><span>pontos, 2016–2022 (+7,3%)</span></div>
+                            <div class="indicador"><b>+0,02</b><span>ponto, 2016–2020</span></div>
+                            <div class="indicador"><b>44%</b><span>da população em RAs acima da nota municipal (2022)</span></div>
+                        </div>
+                    </div>
+                </div>
+                <p class="fonte">Fonte: IPP, IPS por Regiões Administrativas e por bairros (2023); portal ips-rio-pcrj.hub.arcgis.com. A série municipal é por RA (65,18 em 2022) e não se compara ao índice por bairros (64,34).</p>
+            </div>
+        </section>
+
+        <section class="tela" id="ranking" data-item="3">
+            <div class="container">
+                <p class="kicker">Item 3 · IPS por bairro, 2022</p>
+                <h2>28,86 pontos separam o primeiro do último bairro</h2>
+                <div class="grade-ranking">
+                    <div>
+                        <div class="grupo-ranking maiores"><h3>5 maiores notas</h3><div id="listaMaiores"></div></div>
+                        <div class="grupo-ranking menores"><h3>5 menores notas</h3><div id="listaMenores"></div></div>
+                    </div>
+                    <div>
+                        <div class="moldura-ranking card">
+                            <svg id="mapaRanking" class="mapa" viewBox="0 0 654 352" role="img" aria-label="Mapa com os 5 bairros de maior IPS em verde e os 5 de menor IPS em terracota"></svg>
+                            <div class="dica" id="dicaRanking"></div>
+                            <div class="legenda">
+                                <span><i style="background:var(--verde)"></i>5 maiores IPS</span>
+                                <span><i style="background:var(--terracota)"></i>5 menores IPS</span>
+                            </div>
+                        </div>
+                        <p class="destaque-escuro">4 dos 5 melhores ficam na AP 2 (Zona Sul); 3 dos 5 piores, na AP 3 (Zona Norte). Médias dos grupos: 77,73 × 51,05 (diferença de 26,68). O índice descreve a desigualdade, mas não aponta uma causa única.</p>
+                    </div>
+                </div>
+                <p class="fonte">Fonte: IPP, IPS Bairros 2022 (158 de 164 bairros; ficaram de fora Paquetá, Lapa, Vila Kennedy, Jabour, Ilha de Guaratiba e Barra Olímpica). Escala das barras: 0 a 100.</p>
+            </div>
+        </section>
+
+        <section class="tela" id="item-4" data-item="4">
+            <div class="container">
+                <p class="kicker">Item 4 · Tema livre: emissões de GEE</p>
+                <h2>As emissões caíram 12,4% entre 2012 e 2021, com 2020 fora do padrão</h2>
+                <p class="justificativa"><b>Por que este tema:</b> as emissões medem a pressão da cidade sobre o clima, se ligam ao eixo de Mudanças Climáticas do item 2 e formam uma série anual oficial, publicada no DATA.RIO, que permite medir tendência, dispersão e participação por setor.</p>
+                <div class="grupo-botoes" role="group" aria-label="Camadas do gráfico">
+                    <button class="chip" id="botaoMedia" aria-pressed="true">Média</button>
+                    <button class="chip" id="botaoTendencia" aria-pressed="true">Reta de tendência</button>
+                    <button class="chip" id="botaoExcluir2020" aria-pressed="false">Excluir 2020 do cálculo</button>
+                </div>
+                <div class="grade-emissoes">
+                    <div class="grafico grafico-emissoes card">
+                        <svg id="graficoEmissoes" role="img" aria-label="Emissões totais anuais de 2012 a 2021, de 23,87 a 20,91 Mt CO2e, com pico de 25,12 em 2014 e mínimo de 17,66 em 2020"></svg>
+                        <div class="dica" id="dicaEmissoes"></div>
+                    </div>
+                    <div class="painel-estatisticas card" aria-live="polite">
+                        <h3 id="tituloEstatisticas">Estatísticas, 2012–2021</h3>
+                        <table id="tabelaEmissoes"></table>
+                        <div class="regressao"><b id="inclinacao"></b><span id="ajuste"></span></div>
+                    </div>
+                </div>
+                <p class="fonte">Fonte: IPP / Prefeitura do Rio, Monitoramento das emissões de GEE, 2012 a 2021 (SISCLIMA, 2023), tabelas 4 e 5, publicado no DATA.RIO. Valores em milhões de toneladas de CO₂ equivalente (Mt CO₂e). Cálculos do grupo.</p>
+            </div>
+        </section>
+
+        <section class="tela" id="setores" data-item="4">
+            <div class="container">
+                <p class="kicker">Item 4 · Emissões por setor, 2021</p>
+                <h2>Energia e transportes respondem por cerca de 75% das emissões</h2>
+                <div class="grade-setores">
+                    <div class="barras-horizontais barras-setores card" id="barrasSetores"></div>
+                    <div class="limitacoes">
+                        <div class="limitacao card">
+                            <h3>Como o inventário mede</h3>
+                            <ul>
+                                <li>Protocolo GPC para inventários municipais</li>
+                                <li>CO₂, CH₄ e N₂O convertidos em CO₂ equivalente</li>
+                                <li>Série anual revisada em 2023</li>
+                            </ul>
+                        </div>
+                        <div class="limitacao card">
+                            <h3>O que limita a comparação</h3>
+                            <ul>
+                                <li>A revisão acrescentou cerca de 2 Mt/ano à série anterior</li>
+                                <li>A pandemia reduziu atividades e transportes em 2020</li>
+                                <li>Em 2021, o fator de emissão da eletricidade subiu</li>
+                            </ul>
+                        </div>
+                        <p class="destaque-escuro">Conclusão: o perfil setorial e os fatores de atividade explicam mais que o total isolado.</p>
+                    </div>
+                </div>
+                <p class="fonte">Fonte: IPP / Prefeitura do Rio, SISCLIMA (2023). Percentuais arredondados por setor.</p>
+            </div>
+        </section>
+
+        <section class="tela tela-escura" id="fontes" data-item="5">
+            <div class="container">
+                <p class="kicker">Fontes</p>
+                <h2>Referências dos dados</h2>
+                <div class="lista-fontes">
+                    <div>
+                        <h3>Item 1 · Município</h3>
+                        <p>DATA.RIO. Rio em Síntese. Prefeitura do Rio / IPP. <a href="https://www.data.rio/pages/rio-em-sntese" target="_blank">data.rio/pages/rio-em-sntese</a></p>
+                        <p>IPP. Limites administrativos; Censo 2022: população por bairros. DATA.RIO.</p>
+                        <p>IBGE. Censos Demográficos 2010 e 2022.</p>
+                    </div>
+                    <div>
+                        <h3>Item 2 · Resiliência</h3>
+                        <p>Painel.Rio / DATA.RIO. Indicadores de resiliência urbana. <a href="https://painel.rio/" target="_blank">painel.rio</a></p>
+                        <p>Fontes primárias: ISP, IBGE, SMS, SMTR, SMAC, Alerta Rio, COR, CGM, INEP, Geo-Rio, IPP.</p>
+                    </div>
+                    <div>
+                        <h3>Item 3 · IPS</h3>
+                        <p>IPP. Índice de Progresso Social. <a href="https://ips-rio-pcrj.hub.arcgis.com/" target="_blank">ips-rio-pcrj.hub.arcgis.com</a></p>
+                        <p>IPP. IPS – Resultados por RAs e por bairros (2023); IPS Bairros 2022.</p>
+                        <p>Soares, J. S. (2026). Caderno CRH (tabelas com fonte IPP/IBGE).</p>
+                    </div>
+                    <div>
+                        <h3>Item 4 · Emissões</h3>
+                        <p>IPP / Prefeitura do Rio. Monitoramento das emissões de GEE na cidade do Rio de Janeiro, 2012 a 2021. SISCLIMA, 2023. Publicado no DATA.RIO.</p>
+                    </div>
+                </div>
+                <p class="fonte fonte-clara">Consultas entre novembro e dezembro de 2026.</p>
+            </div>
+        </section>
+    </main>
+</body>
+
+</html>

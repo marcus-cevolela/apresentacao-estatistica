@@ -1,0 +1,337 @@
+.numeros {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 36px;
+}
+
+.numero {
+    padding: 18px 20px;
+    border-radius: 12px;
+    background: var(--claro);
+}
+
+.numero b {
+    display: block;
+    color: var(--verde);
+    font-size: clamp(28px, 3.4vw, 44px);
+    line-height: 1.05;
+}
+
+.numero:nth-child(2) b {
+    color: var(--terracota);
+}
+
+.numero:nth-child(3) b {
+    color: var(--azul);
+}
+
+.numero span {
+    color: var(--suave);
+    font-size: 15px;
+}
+
+.escalas {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 24px;
+}
+
+.escala {
+    position: relative;
+    padding: 20px;
+}
+
+.escala b {
+    display: block;
+    color: var(--verde);
+    font-size: 50px;
+    line-height: 1;
+}
+
+.escala h3 {
+    margin: 10px 0 6px;
+}
+
+.escala p {
+    color: var(--suave);
+    font-size: 15px;
+}
+
+.escala:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    right: -13px;
+    width: 10px;
+    height: 10px;
+    border-top: 3px solid var(--verde);
+    border-right: 3px solid var(--verde);
+    transform: translateY(-50%) rotate(45deg);
+}
+
+.ferramentas-mapa {
+    align-items: center;
+}
+
+.ferramentas-mapa input {
+    width: min(280px, 100%);
+    min-height: 44px;
+    margin-left: auto;
+    padding: 0 14px;
+    border: 1px solid var(--linha);
+    border-radius: 22px;
+    background: var(--cartao);
+    color: var(--texto);
+    font-size: 16px;
+}
+
+.grade-mapa {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: 20px;
+    margin-top: 18px;
+}
+
+.moldura-mapa {
+    position: relative;
+    padding: 10px;
+}
+
+.painel-lateral {
+    max-height: 560px;
+    padding: 20px;
+    overflow: auto;
+}
+
+.painel-lateral h3 {
+    font-size: 26px;
+}
+
+.painel-lateral dl {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 6px 12px;
+    margin: 14px 0 0;
+    font-size: 15px;
+}
+
+.painel-lateral dt {
+    color: var(--suave);
+}
+
+.painel-lateral dd {
+    margin: 0;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+.dica-texto {
+    margin-top: 8px;
+    color: var(--suave);
+    font-size: 15px;
+}
+
+.botao-voltar {
+    width: 100%;
+    margin-top: 14px;
+}
+
+.tabela-pequena {
+    width: 100%;
+    margin-top: 10px;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.tabela-pequena th {
+    padding: 4px;
+    border-bottom: 2px solid var(--texto);
+    color: var(--suave);
+    font-weight: 600;
+    text-align: left;
+}
+
+.tabela-pequena td {
+    padding: 4px;
+    border-bottom: 1px solid var(--linha);
+}
+
+.tabela-pequena .direita {
+    text-align: right;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+
+.amostra {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    margin-right: 6px;
+    border-radius: 2px;
+}
+
+.barras-aps {
+    display: grid;
+    gap: 12px;
+    margin-top: 22px;
+}
+
+.linha-barra {
+    display: grid;
+    grid-template-columns: 230px minmax(0, 1fr) 120px;
+    align-items: center;
+    gap: 14px;
+}
+
+.nome-barra {
+    font-weight: 600;
+}
+
+.nome-barra small {
+    display: block;
+    color: var(--suave);
+    font-size: 13px;
+    font-weight: 400;
+}
+
+.trilho {
+    position: relative;
+    height: 30px;
+    border-radius: 6px;
+    background: var(--claro);
+    overflow: hidden;
+}
+
+.preenchimento {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    border-radius: 6px;
+    transition: all 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.eixo-zero {
+    position: absolute;
+    top: -4px;
+    bottom: -4px;
+    left: 50%;
+    border-left: 2px solid var(--suave);
+}
+
+.valor-barra {
+    font-size: 17px;
+    font-weight: 700;
+    text-align: right;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+
+.texto-destaque {
+    max-width: 72ch;
+    margin-top: 18px;
+    font-size: 17px;
+}
+
+.media-mediana {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    max-width: 720px;
+    margin-top: 24px;
+}
+
+.media-mediana div {
+    padding: 16px 20px;
+    border-radius: 14px;
+    background: var(--claro);
+}
+
+.media-mediana b {
+    display: block;
+    font-size: clamp(32px, 4vw, 48px);
+    line-height: 1;
+}
+
+.media-mediana span {
+    color: var(--suave);
+    font-size: 15px;
+}
+
+#valorMedia {
+    color: var(--terracota);
+}
+
+#valorMediana {
+    color: var(--verde);
+}
+
+.grafico-histograma {
+    margin-top: 18px;
+}
+
+.lista-faixa {
+    min-height: 24px;
+    margin-top: 12px;
+    color: var(--suave);
+    font-size: 15px;
+}
+
+.tabela-estatisticas {
+    width: 100%;
+    margin-top: 18px;
+    border-collapse: collapse;
+    font-size: 15px;
+}
+
+.tabela-estatisticas th,
+.tabela-estatisticas td {
+    padding: 9px 10px;
+    border-bottom: 1px solid var(--linha);
+    text-align: right;
+    white-space: nowrap;
+}
+
+.tabela-estatisticas th:first-child,
+.tabela-estatisticas td:first-child {
+    text-align: left;
+}
+
+.tabela-estatisticas th {
+    border-bottom: 2px solid var(--texto);
+    color: var(--suave);
+    font-weight: 600;
+}
+
+@media (max-width: 900px) {
+    .grade-mapa {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .ferramentas-mapa input {
+        margin-left: 0;
+    }
+}
+
+@media (max-width: 800px) {
+    .numeros,
+    .escalas {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .escala::after {
+        display: none;
+    }
+}
+
+@media (max-width: 600px) {
+    .linha-barra {
+        grid-template-columns: minmax(0, 1fr) 100px;
+    }
+
+    .linha-barra .trilho {
+        grid-column: 1 / -1;
+        grid-row: 2;
+    }
+}

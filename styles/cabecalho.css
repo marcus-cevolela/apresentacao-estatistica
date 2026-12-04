@@ -1,0 +1,51 @@
+.cabecalho {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    border-bottom: 1px solid var(--linha);
+    background: color-mix(in srgb, var(--fundo) 92%, transparent);
+    backdrop-filter: blur(8px);
+}
+
+.navbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    padding: 8px max(5vw, 16px);
+}
+
+.marca {
+    margin-right: auto;
+    color: var(--texto);
+    font-size: 18px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.menu-itens {
+    display: flex;
+    gap: 4px;
+    overflow-x: auto;
+}
+
+.menu-itens a {
+    flex: none;
+    padding: 10px 12px;
+    border-radius: 8px;
+    color: var(--suave);
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.menu-itens a.ativo {
+    background: var(--claro);
+    color: var(--texto);
+}
+
+#botaoApresentar {
+    background: var(--verde);
+    border-color: var(--verde);
+    color: #FFFFFF;
+}
