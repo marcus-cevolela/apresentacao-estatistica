@@ -5,6 +5,8 @@ const BAIRROS_COM_DADOS = BAIRROS.map((bairro) => ({
     variacao: bairro.populacao2010 && bairro.populacao2022 ? (bairro.populacao2022 / bairro.populacao2010 - 1) * 100 : null,
 }));
 
+const dadosPorCodigo = Object.fromEntries(BAIRROS_COM_DADOS.map((bairro) => [bairro.codigo, bairro]));
+
 const POPULACAO_TOTAL = BAIRROS.reduce((soma, b) => soma + (b.populacao2022 || 0), 0);
 const AREA_TOTAL = BAIRROS.reduce((soma, b) => soma + b.area, 0);
 const NOMES_NIVEIS = { ap: "Área de Planejamento", rp: "Região de Planejamento", ra: "Região Administrativa" };
@@ -64,7 +66,7 @@ function corDaDensidade(valor) {
 }
 
 function corDaVariacao(valor) {
-    if (valor === null) return "#BBBBBB";
+    if (valor === null || valor === undefined) return "#BBBBBB";
     return valor < 0
         ? misturarCores("#F2E3DA", "#B77756", Math.min(1, -valor / 30))
         : misturarCores("#DDEBE4", "#17846C", Math.min(1, valor / 50));
@@ -233,7 +235,7 @@ function inicializarMapaInterativo() {
     const porBairro = () => MODOS_POR_BAIRRO.includes(modo);
 
     function pintarMapa() {
-        caminhos.forEach((caminho) => pintarBairro(caminho, corDoBairro(bairroPorCodigo[caminho.dataset.codigo], modo)));
+        caminhos.forEach((caminho) => pintarBairro(caminho, corDoBairro(dadosPorCodigo[caminho.dataset.codigo], modo)));
         svg.classList.toggle("bordas-finas", porBairro());
         if (porBairro()) desenharContornos(svg, "ap", { comRotulos: false, fino: true });
         else desenharContornos(svg, modo);
@@ -241,7 +243,7 @@ function inicializarMapaInterativo() {
     }
 
     function destacar(filtro, caminhoSvg) {
-        caminhos.forEach((caminho) => destacarBairro(caminho, filtro(bairroPorCodigo[caminho.dataset.codigo])));
+        caminhos.forEach((caminho) => destacarBairro(caminho, filtro(dadosPorCodigo[caminho.dataset.codigo])));
         desenharSelecao(svg, caminhoSvg);
     }
 
@@ -276,7 +278,7 @@ function inicializarMapaInterativo() {
     svg.addEventListener("click", (evento) => {
         const codigo = evento.target.dataset?.codigo;
         if (!codigo) return;
-        const bairro = bairroPorCodigo[codigo];
+        const bairro = dadosPorCodigo[codigo];
 
         if (porBairro()) {
             selecionado === `bairro:${codigo}` ? limparSelecao() : selecionarBairro(bairro);
